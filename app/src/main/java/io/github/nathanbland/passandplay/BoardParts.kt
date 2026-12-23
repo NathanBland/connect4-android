@@ -4,14 +4,18 @@ import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.RowScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.unit.LayoutDirection
 
@@ -37,6 +41,21 @@ fun <S : Position<S>> RoundFade(state: S, round: Int, modifier: Modifier, conten
         transitionSpec = { fadeIn() togetherWith fadeOut() using null },
         label = "round",
     ) { (_, shown) -> LeftToRight { content(shown) } }
+}
+
+/** The player holding this phone, or null when both share it. */
+val LocalViewer = staticCompositionLocalOf<Player?> { null }
+
+/** Whether the board is upside down, so that pieces and text on it must be turned back. */
+val LocalTurned = compositionLocalOf { false }
+
+/** Turns the board so that whoever holds this phone looks from their own side. A shared phone never turns. */
+@Composable
+fun Facing(bottom: Player, content: @Composable () -> Unit) {
+    val turned = (LocalViewer.current ?: bottom) != bottom
+    CompositionLocalProvider(LocalTurned provides turned) {
+        Box(Modifier.graphicsLayer { rotationZ = if (turned) 180f else 0f }) { content() }
+    }
 }
 
 /** Boards look the same in every language, so they ignore right-to-left layout. */

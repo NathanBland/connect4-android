@@ -37,6 +37,7 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.github.nathanbland.passandplay.CellGrid
+import io.github.nathanbland.passandplay.LocalTurned
 import io.github.nathanbland.passandplay.Outcome
 import io.github.nathanbland.passandplay.R
 import io.github.nathanbland.passandplay.rememberBoardReady
@@ -243,8 +244,10 @@ private fun PieceView(
         if (king) crown.animateTo(1f, tween(CROWN_MILLIS, SLIDE_MILLIS)) else crown.snapTo(0f)
     }
 
+    val turned = LocalTurned.current
     Canvas(
         modifier.graphicsLayer {
+            rotationZ = if (turned) 180f else 0f
             translationX = at.value.x * cell
             translationY = at.value.y * cell
             scaleX = 0.5f + 0.5f * presence.value

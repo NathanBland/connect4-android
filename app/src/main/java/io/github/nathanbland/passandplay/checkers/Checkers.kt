@@ -3,6 +3,7 @@ package io.github.nathanbland.passandplay.checkers
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.res.stringResource
+import io.github.nathanbland.passandplay.Facing
 import io.github.nathanbland.passandplay.GameInfo
 import io.github.nathanbland.passandplay.R
 import io.github.nathanbland.passandplay.RoundFade
@@ -45,6 +46,6 @@ val Checkers = GameInfo(
         }
     },
     board = { state, round, onMove, modifier ->
-        RoundFade(state, round, modifier) { CheckersBoard(it, onMove) }
+        RoundFade(state, round, modifier) { Facing(it.first) { CheckersBoard(it, onMove) } }
     },
 )

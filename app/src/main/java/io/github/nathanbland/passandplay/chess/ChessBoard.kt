@@ -45,6 +45,7 @@ import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import io.github.nathanbland.passandplay.CellGrid
+import io.github.nathanbland.passandplay.LocalTurned
 import io.github.nathanbland.passandplay.Outcome
 import io.github.nathanbland.passandplay.R
 import io.github.nathanbland.passandplay.rememberBoardReady
@@ -259,8 +260,10 @@ private fun PieceView(
         alpha.animateTo(if (leaving) 0f else 1f, tween(FADE_MILLIS, if (leaving) SLIDE_MILLIS / 2 else 0))
     }
 
+    val turned = LocalTurned.current
     Canvas(
         modifier.graphicsLayer {
+            rotationZ = if (turned) 180f else 0f
             val at = glide.position
             translationX = (at.x - glide.to.x) * size.width
             translationY = (at.y - glide.to.y) * size.height
@@ -279,10 +282,14 @@ private fun PromotionChooser(white: Boolean, onCancel: () -> Unit, onChoose: (pr
     val appear = remember { Animatable(0f) }
     LaunchedEffect(Unit) { appear.animateTo(1f, tween(FADE_MILLIS)) }
     val cancel = stringResource(R.string.chess_cancel)
+    val turned = LocalTurned.current
     Box(
         Modifier
             .fillMaxSize()
-            .graphicsLayer { alpha = appear.value }
+            .graphicsLayer {
+                alpha = appear.value
+                rotationZ = if (turned) 180f else 0f
+            }
             .background(Color.Black.copy(alpha = 0.55f))
             .testTag("promote-cancel")
             .clickable(onClickLabel = cancel, onClick = onCancel)

@@ -14,8 +14,13 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.lifecycle.viewmodel.compose.viewModel
+import io.github.nathanbland.passandplay.phones.FavorDialog
+import io.github.nathanbland.passandplay.phones.Session
+import io.github.nathanbland.passandplay.phones.Stage
+import io.github.nathanbland.passandplay.phones.TwoPhonesScreen
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -23,28 +28,52 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         setContent {
             AppTheme {
-                val model = viewModel<AppViewModel>()
-                BackHandler(enabled = model.open != null) { model.open(null) }
-                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) {
-                    AnimatedContent(
-                        targetState = model.open,
-                        transitionSpec = {
-                            // Zoom into a game, and back out to the list.
-                            val from = if (targetState != null) 0.92f else 1.06f
-                            val to = if (targetState != null) 1.06f else 0.92f
-                            (fadeIn() + scaleIn(initialScale = from)) togetherWith
-                                (fadeOut() + scaleOut(targetScale = to))
-                        },
-                        label = "screen",
-                    ) { match ->
-                        if (match == null) {
-                            HomeScreen(model.matches, onOpen = model::open)
-                        } else {
-                            GameScreen(match, onBack = { model.open(null) })
-                        }
-                    }
-                }
+                Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.surface) { App(viewModel()) }
             }
         }
     }
+}
+
+private sealed interface Screen {
+    data object Home : Screen
+    data class Game(val match: Match<*>, val session: Session?) : Screen
+    data object Phones : Screen
+}
+
+@Composable
+private fun App(model: AppViewModel) {
+    val phones = model.twoPhones
+    val session = (phones.stage as? Stage.Playing)?.session
+    val shared = model.open
+    val remote = session?.open
+    val screen = when {
+        remote != null -> Screen.Game(remote, session)
+        phones.stage != Stage.Off -> Screen.Phones
+        shared != null -> Screen.Game(shared, null)
+        else -> Screen.Home
+    }
+    val closeGame = { if (session != null) session.closeMatch() else model.open(null) }
+    BackHandler(enabled = screen is Screen.Game, onBack = closeGame)
+    AnimatedContent(
+        targetState = screen,
+        transitionSpec = {
+            // Zoom into a game or the two-phone screens, and back out to the list.
+            val inward = targetState is Screen.Game || initialState == Screen.Home
+            val from = if (inward) 0.92f else 1.06f
+            val to = if (inward) 1.06f else 0.92f
+            (fadeIn() + scaleIn(initialScale = from)) togetherWith (fadeOut() + scaleOut(targetScale = to))
+        },
+        label = "screen",
+    ) { shown ->
+        when (shown) {
+            Screen.Home -> HomeScreen(
+                model.matches,
+                onOpen = model::open,
+                onTwoPhones = if (model.canUseTwoPhones) phones::open else null,
+            )
+            is Screen.Game -> GameScreen(shown.match, shown.session, onBack = closeGame)
+            Screen.Phones -> TwoPhonesScreen(phones)
+        }
+    }
+    if (session != null) FavorDialog(session)
 }

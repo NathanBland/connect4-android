@@ -73,6 +73,18 @@ class AppUiTest {
         }
     }
 
+    @Test fun twoPhonesIsOnlyAnOfferAfterTheGames() {
+        // The usual way to play comes first and asks for nothing.
+        rule.onNodeWithTag("game-four").assertIsDisplayed()
+        rule.onNodeWithTag("home").performScrollToNode(hasTestTag("two-phones-offer"))
+        rule.onNodeWithTag("two-phones-offer").performClick()
+        rule.onNodeWithTag("two-phones").assertIsDisplayed()
+        activity.recreate()
+        rule.onNodeWithTag("two-phones").assertIsDisplayed()
+        pressBack()
+        rule.onNodeWithTag("home").assertIsDisplayed()
+    }
+
     @Test fun winEndsTheGameAndTheOtherPlayerStartsNext() {
         openFour()
         play(0, 1, 0, 1, 0, 1, 0)

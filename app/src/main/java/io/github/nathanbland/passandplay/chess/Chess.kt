@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.vector.PathParser
 import androidx.compose.ui.res.stringResource
+import io.github.nathanbland.passandplay.Facing
 import io.github.nathanbland.passandplay.GameInfo
 import io.github.nathanbland.passandplay.R
 import io.github.nathanbland.passandplay.RoundFade
@@ -54,7 +55,7 @@ val Chess = GameInfo(
     side = { state, player -> if (player == state.first) WHITE else BLACK },
     note = { state -> state.noteText()?.let { stringResource(it) } ?: "" },
     board = { state, round, onMove, modifier ->
-        RoundFade(state, round, modifier) { ChessBoard(it, onMove) }
+        RoundFade(state, round, modifier) { Facing(it.first) { ChessBoard(it, onMove) } }
     },
 )
 

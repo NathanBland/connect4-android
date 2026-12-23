@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="phones_title">Play on two phones</string>
+    <string name="phones_offer">Play on two phones</string>
+    <string name="phones_offer_hint">Optional, over Bluetooth</string>
+    <string name="phones_intro">Both phones need this app and Bluetooth, and should be in the same room. No internet or account needed. One of you waits, and the other finds them.</string>
+    <string name="phones_wait">Wait for the other phone</string>
+    <string name="phones_find">Find the other phone</string>
+    <string name="phones_back">Back</string>
+    <string name="phones_cancel">Cancel</string>
+    <string name="phones_waiting">Waiting for the other phone to find “%1$s”</string>
+    <string name="phones_waiting_unnamed">Waiting for the other phone</string>
+    <string name="phones_waiting_hint">On the other phone, open Play on two phones and tap Find the other phone. This phone can be found for 5 minutes. If it doesn’t show up after that, go back and wait again.</string>
+    <string name="phones_searching">Looking for phones nearby…</string>
+    <string name="phones_none">No phones found</string>
+    <string name="phones_pick">Pick the other phone</string>
+    <string name="phones_find_hint">The other phone must be waiting before you pick it. Other phones nearby may be listed too.</string>
+    <string name="phones_location_hint">This version of Android only finds new phones with Location turned on. The app never uses where you are. Phones you have already paired are listed either way.</string>
+    <string name="phones_again">Search again</string>
+    <string name="phones_connecting">Connecting to %1$s…</string>
+    <string name="phones_unreachable">Couldn’t connect. Check that Bluetooth is on and the other phone is waiting, then try again.</string>
+    <string name="phones_left">The other player left. Your games are saved for the next time you two connect.</string>
+    <string name="phones_version">The phones have different versions of this app. Update both, then try again.</string>
+    <string name="phones_not_ready">Playing on two phones needs Bluetooth on and the Nearby devices permission. Everything else in the app works without them.</string>
+    <string name="phones_settings">Open settings</string>
+    <string name="phones_with">Playing with %1$s</string>
+    <string name="phones_choose">Pick a game. It opens on both phones.</string>
+    <string name="phones_reconnecting">Connection lost. Reconnecting…</string>
+    <string name="phones_your_move">Your turn</string>
+    <string name="phones_their_move">Their turn</string>
+    <string name="phones_you_win">You win!</string>
+    <string name="phones_you">%1$s (you)</string>
+    <string name="phones_asking">Waiting for an answer…</string>
+    <string name="phones_refused">The other player said no</string>
+    <string name="phones_leave_title">Stop playing together?</string>
+    <string name="phones_leave_text">Your games with %1$s are saved for next time.</string>
+    <string name="phones_leave_yes">Stop</string>
+    <string name="phones_undo_title">Allow an undo?</string>
+    <string name="phones_undo_text">%1$s: the other player wants to take back their last move.</string>
+    <string name="phones_new_title">Start over?</string>
+    <string name="phones_new_text">%1$s: the other player wants to clear the board and start again.</string>
+    <string name="phones_yes">Allow</string>
+    <string name="phones_no">No</string>
+</resources>

@@ -27,6 +27,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -40,6 +41,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import io.github.nathanbland.passandplay.Outcome
+import io.github.nathanbland.passandplay.Facing
+import io.github.nathanbland.passandplay.LocalTurned
 import io.github.nathanbland.passandplay.Player
 import io.github.nathanbland.passandplay.R
 import io.github.nathanbland.passandplay.RoundFade
@@ -86,7 +89,7 @@ internal class Timeline(sowing: Sowing) {
 }
 
 /** Positions of everything, in pixels, for a board of the given size. */
-private class Geometry(val size: Size) {
+private class Geometry(val size: Size, val turned: Boolean) {
     val column = size.width / 8
     val pitSize = Size(column * 0.86f, size.height * 0.33f)
     val seedRadius = column * 0.11f
@@ -134,9 +137,11 @@ private fun seedColor(hole: Int, slot: Int) = MancalaColors.seeds[(hole * 3 + sl
 internal fun MancalaBoard(state: MancalaState, round: Int, onMove: (Int) -> Boolean, modifier: Modifier) {
     val ready = rememberBoardReady()
     RoundFade(state, round, modifier) { shown ->
-        Box(Modifier.fillMaxSize().clip(RoundedCornerShape(20.dp))) {
-            Scene(shown, ready)
-            Targets(shown, onMove)
+        Facing(Player.ONE) {
+            Box(Modifier.fillMaxSize().clip(RoundedCornerShape(20.dp))) {
+                Scene(shown, ready)
+                Targets(shown, onMove)
+            }
         }
     }
 }
@@ -157,8 +162,9 @@ private fun Scene(state: MancalaState, ready: () -> Boolean) {
         clock.animateTo(total.toFloat(), tween((total - clock.value).toInt(), easing = LinearEasing))
     }
     val numbers = rememberTextMeasurer()
+    val turned = LocalTurned.current
     Canvas(Modifier.fillMaxSize()) {
-        val board = Geometry(size)
+        val board = Geometry(size, turned)
         val sowing = state.last
         val time = clock.value
         val moving = timeline != null && time < timeline.totalMillis
@@ -225,7 +231,10 @@ private fun DrawScope.drawHole(board: Geometry, hole: Int, count: Int, numbers: 
     for (slot in 0 until count) drawSeed(board.seed(hole, slot), board.seedRadius, seedColor(hole, slot))
     val style = TextStyle(MancalaColors.label, (board.column * 0.36f).toSp(), FontWeight.Bold)
     val text = numbers.measure(count.toString(), style)
-    drawText(text, topLeft = board.label(hole) - Offset(text.size.width / 2f, text.size.height / 2f))
+    val at = board.label(hole)
+    rotate(if (board.turned) 180f else 0f, at) {
+        drawText(text, topLeft = at - Offset(text.size.width / 2f, text.size.height / 2f))
+    }
 }
 
 private fun DrawScope.drawSeed(at: Offset, radius: Float, color: Color) {

@@ -41,6 +41,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.material3.rememberBottomSheetState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
@@ -50,6 +51,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.keepScreenOn
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
@@ -63,21 +66,31 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import io.github.nathanbland.passandplay.phones.Session
 import kotlinx.coroutines.launch
 
-/** The screen around every game: whose turn it is, the score, the board and the buttons. */
+/**
+ * The screen around every game: whose turn it is, the score, the board and the buttons. Both players
+ * share this phone unless there is a [session] with another one.
+ */
 @Composable
-fun GameScreen(match: Match<*>, onBack: () -> Unit) {
+fun GameScreen(match: Match<*>, session: Session? = null, onBack: () -> Unit) {
     var confirming by rememberSaveable { mutableStateOf(false) }
     var showingRules by rememberSaveable { mutableStateOf(false) }
 
     val board = @Composable {
-        match.Board(Modifier.aspectRatio(match.info.aspectRatio).testTag("board"))
+        val modifier = Modifier.aspectRatio(match.info.aspectRatio).testTag("board")
+        if (session == null) match.Board(modifier) else RemoteBoard(match, session, modifier)
     }
     val buttons = @Composable {
-        Buttons(match) {
-            // Finishing a game needs no confirmation; throwing one away does.
-            if (match.state.isOver) match.newGame() else confirming = true
+        Buttons(match, session) {
+            when {
+                // The other player confirms it instead.
+                session != null -> session.newGame(match)
+                // Finishing a game needs no confirmation; throwing one away does.
+                match.state.isOver -> match.newGame()
+                else -> confirming = true
+            }
         }
     }
     val header = @Composable { Header(match, onBack) { showingRules = true } }
@@ -99,8 +112,8 @@ fun GameScreen(match: Match<*>, onBack: () -> Unit) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     header()
-                    Status(match)
-                    for (player in Player.entries) PlayerCard(match, player, Modifier.fillMaxWidth())
+                    Status(match, session)
+                    for (player in Player.entries) PlayerCard(match, session, player, Modifier.fillMaxWidth())
                     buttons()
                 }
             }
@@ -118,14 +131,14 @@ fun GameScreen(match: Match<*>, onBack: () -> Unit) {
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                         verticalAlignment = Alignment.CenterVertically,
                     ) {
-                        Status(match, Modifier.weight(1f))
+                        Status(match, session, Modifier.weight(1f))
                         buttons()
                     }
                 } else {
-                    Status(match)
+                    Status(match, session)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                    for (player in Player.entries) PlayerCard(match, player, Modifier.weight(1f))
+                    for (player in Player.entries) PlayerCard(match, session, player, Modifier.weight(1f))
                 }
                 Box(Modifier.weight(1f, fill = false), Alignment.Center) { board() }
                 if (!compact) buttons()
@@ -151,6 +164,23 @@ fun GameScreen(match: Match<*>, onBack: () -> Unit) {
     }
 }
 
+/** A board only this phone's player can use, and only on their turn. It is turned to face them. */
+@Composable
+private fun RemoteBoard(match: Match<*>, session: Session, modifier: Modifier) {
+    CompositionLocalProvider(LocalViewer provides session.me) {
+        Box(modifier.keepScreenOn()) {
+            match.Board(Modifier.fillMaxSize()) { session.play(match, it) }
+            if (!session.connected || !session.myTurn(match)) {
+                Box(
+                    Modifier.fillMaxSize().testTag("not-your-turn").pointerInput(Unit) {
+                        awaitPointerEventScope { while (true) awaitPointerEvent().changes.forEach { it.consume() } }
+                    },
+                )
+            }
+        }
+    }
+}
+
 @Composable
 private fun Header(match: Match<*>, onBack: () -> Unit, onHelp: () -> Unit) {
     Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
@@ -167,11 +197,23 @@ private fun Header(match: Match<*>, onBack: () -> Unit, onHelp: () -> Unit) {
 }
 
 @Composable
-private fun Status(match: Match<*>, modifier: Modifier = Modifier) {
+private fun Status(match: Match<*>, session: Session?, modifier: Modifier = Modifier) {
     val text = when (val outcome = match.state.outcome) {
-        Outcome.InProgress -> stringResource(R.string.turn, stringResource(match.side(match.state.turn).name))
+        Outcome.InProgress ->
+            if (session?.me == match.state.turn) stringResource(R.string.phones_your_move)
+            else stringResource(R.string.turn, stringResource(match.side(match.state.turn).name))
         Outcome.Draw -> stringResource(R.string.draw)
-        is Outcome.Win -> stringResource(R.string.wins, stringResource(match.side(outcome.player).name))
+        is Outcome.Win ->
+            if (session?.me == outcome.player) stringResource(R.string.phones_you_win)
+            else stringResource(R.string.wins, stringResource(match.side(outcome.player).name))
+    }
+    val note = when {
+        session == null -> match.note()
+        !session.connected -> stringResource(R.string.phones_reconnecting)
+        session.isAsking(match) -> stringResource(R.string.phones_asking)
+        session.wasRefused(match) -> stringResource(R.string.phones_refused)
+        // An empty note keeps the board still when one appears.
+        else -> match.note() ?: ""
     }
     Column(
         modifier.semantics(mergeDescendants = true) { liveRegion = LiveRegionMode.Polite },
@@ -186,13 +228,13 @@ private fun Status(match: Match<*>, modifier: Modifier = Modifier) {
             contentAlignment = Alignment.Center,
             label = "status",
         ) { FittedText(it, MaterialTheme.typography.headlineMedium) }
-        match.note()?.let { FittedText(it, MaterialTheme.typography.bodyLarge) }
+        note?.let { FittedText(it, MaterialTheme.typography.bodyLarge) }
     }
 }
 
 /** A player's piece, name, points and win count; highlighted on their turn and when they win. */
 @Composable
-private fun PlayerCard(match: Match<*>, player: Player, modifier: Modifier) {
+private fun PlayerCard(match: Match<*>, session: Session?, player: Player, modifier: Modifier) {
     val active = when (val outcome = match.state.outcome) {
         Outcome.InProgress -> match.state.turn == player
         Outcome.Draw -> false
@@ -220,7 +262,11 @@ private fun PlayerCard(match: Match<*>, player: Player, modifier: Modifier) {
             }
             Column(Modifier.weight(1f)) {
                 val wins = match.wins(player)
-                FittedText(stringResource(side.name), MaterialTheme.typography.titleMedium)
+                val name = stringResource(side.name)
+                FittedText(
+                    if (session?.me == player) stringResource(R.string.phones_you, name) else name,
+                    MaterialTheme.typography.titleMedium,
+                )
                 FittedText(pluralStringResource(R.plurals.win_count, wins, wins), MaterialTheme.typography.bodyMedium)
             }
             match.points(player)?.let {
@@ -231,21 +277,22 @@ private fun PlayerCard(match: Match<*>, player: Player, modifier: Modifier) {
 }
 
 @Composable
-private fun Buttons(match: Match<*>, onNewGame: () -> Unit) {
+private fun Buttons(match: Match<*>, session: Session?, onNewGame: () -> Unit) {
     val haptics = LocalHapticFeedback.current
     Row(horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically) {
         IconButton(
             onClick = {
-                match.undo()
+                if (session == null) match.undo() else session.undo(match)
                 haptics.performHapticFeedback(HapticFeedbackType.ContextClick)
             },
-            enabled = match.canUndo,
+            enabled = session?.canUndo(match) ?: match.canUndo,
         ) { Icon(painterResource(R.drawable.ic_undo), stringResource(R.string.undo)) }
         val label = @Composable { Text(stringResource(R.string.new_game), maxLines = 1) }
+        val enabled = session?.canStartNew(match) ?: match.moves.isNotEmpty()
         if (match.state.isOver) {
-            Button(onNewGame) { label() }
+            Button(onNewGame, enabled = enabled) { label() }
         } else {
-            FilledTonalButton(onNewGame, enabled = match.moves.isNotEmpty()) { label() }
+            FilledTonalButton(onNewGame, enabled = enabled) { label() }
         }
     }
 }

@@ -1,10 +1,10 @@
 # Pass and Play
 
-Two-player games for one Android phone: take a turn, pass it over.
+Two-player games for one Android phone: take a turn, pass it over. Or, if you'd rather, use two phones over Bluetooth.
 
 <img src="docs/home.png" width="240" alt="The list of games"> <img src="docs/reversi.png" width="240" alt="A game of Reversi"> <img src="docs/rules.png" width="240" alt="The How to play sheet">
 
-Kotlin, Jetpack Compose and Material 3. Android 7.0 or newer. No ads, accounts, permissions or network access.
+Kotlin, Jetpack Compose and Material 3. Android 7.0 or newer. No ads, accounts or internet access. Sharing one phone needs no permissions.
 
 ## Games
 
@@ -32,6 +32,17 @@ Where the published rules are silent or need a referee, the app decides:
 - Ultimate Tic-Tac-Toe: a drawn small board counts for neither player.
 - All games: a game you abandon doesn't count, and taps are ignored for a moment after each move so a double tap can't play your opponent's turn.
 
+## Two phones (optional)
+
+**Play on two phones**, below the games, connects two phones in the same room over Bluetooth. No pairing or internet is needed.
+
+1. On one phone, tap **Wait for the other phone**. On the other, tap **Find the other phone** and pick the first one.
+2. Pick a game on either phone. It opens on both, and each player can only move on their own turn. Chess, Checkers and Mancala turn the board to face each player.
+
+Undoing a move or abandoning a game asks the other player first. If the connection drops, the phones reconnect by themselves. These games are saved separately from the ones on a shared phone, and come back the next time the same two phones connect.
+
+Android asks for the Nearby devices permission the first time you use this (Location on Android 11 and older, to find phones). Both phones need compatible versions of the app. The connection isn't encrypted; it only carries phone names, a random ID and game moves.
+
 ## Install
 
 1. On the phone, download the APK from the [latest release](https://github.com/NathanBland/pass-and-play/releases/latest).
@@ -56,6 +67,8 @@ Needs JDK 21 and the Android SDK (platform 37.2).
 1. Write the rules as an immutable `Position` in plain Kotlin, with every move encoded as one `Int`. Saving, restoring and undo then work by replaying moves.
 2. Describe it with a `GameInfo`: name, rules text, icon, sides and a board composable.
 3. Add it to the list in `Games.kt`.
+
+Two-phone play needs nothing more: it sends the same `Int` moves. If the board has a near and a far side, wrap it in `Facing`.
 
 Each game's tests play thousands of random games and compare every position with a separate brute-force check of the rules. Chess, Checkers and Reversi are also checked against published counts of the positions reachable after a given number of moves.
 
