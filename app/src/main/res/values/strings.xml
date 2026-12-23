@@ -2,7 +2,7 @@
 <resources>
     <string name="app_name">Pass and Play</string>
     <string name="home_subtitle">Games for two on one phone</string>
-    <string name="in_progress">Game in progress</string>
+    <string name="game_in_progress">Game in progress</string>
     <string name="back">Back to all games</string>
     <string name="how_to_play">How to play</string>
     <string name="got_it">Got it</string>

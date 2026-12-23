@@ -7,20 +7,12 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
@@ -32,7 +24,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
@@ -98,7 +89,6 @@ internal fun ReversiBoard(state: ReversiState, onMove: (Int) -> Boolean) {
     Box(
         Modifier.fillMaxSize().clip(RoundedCornerShape(16.dp)).background(ReversiColors.board)
             .drawBehind { drawLines() },
-        Alignment.Center,
     ) {
         val black = stringResource(R.string.reversi_black)
         val white = stringResource(R.string.reversi_white)
@@ -142,7 +132,6 @@ internal fun ReversiBoard(state: ReversiState, onMove: (Int) -> Boolean) {
                 }
             }
         }
-        if (state.isOver) Score(state, Modifier.graphicsLayer { alpha = reveal.value })
     }
 }
 
@@ -186,29 +175,5 @@ private fun DrawScope.drawLines() {
     }
     for (row in listOf(2, 6)) for (column in listOf(2, 6)) {
         drawCircle(ReversiColors.line, stroke * 3.5f, Offset(column * width, row * height))
-    }
-}
-
-/** The final count of each color, over the middle of the board. */
-@Composable
-private fun Score(state: ReversiState, modifier: Modifier) {
-    val black = state.count(state.first)
-    val white = state.count(state.first.other)
-    val description = stringResource(R.string.reversi_score, black, white)
-    Row(
-        modifier
-            .testTag("reversi-score")
-            .clearAndSetSemantics { contentDescription = description }
-            .background(Color(0xE6101418), CircleShape)
-            .padding(horizontal = 20.dp, vertical = 10.dp),
-        horizontalArrangement = Arrangement.spacedBy(10.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        val style = MaterialTheme.typography.headlineSmall
-        Canvas(Modifier.size(24.dp)) { drawReversiDisc(true, size.minDimension / 2) }
-        Text("$black", color = Color.White, style = style)
-        Text("–", color = Color.White, style = style)
-        Text("$white", color = Color.White, style = style)
-        Canvas(Modifier.size(24.dp)) { drawReversiDisc(false, size.minDimension / 2) }
     }
 }

@@ -1,9 +1,9 @@
 package io.github.nathanbland.passandplay.reversi
 
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.assertTextEquals
 import androidx.compose.ui.test.assertIsNotEnabled
 import androidx.compose.ui.test.junit4.v2.createComposeRule
-import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -43,7 +43,8 @@ class ReversiUiTest {
         rule.onNodeWithTag("cell-17").performClick()
         assertEquals(9, match.moves.size)
         rule.onNodeWithText("Black wins!").assertIsDisplayed()
-        rule.onNodeWithContentDescription("Final score: Black 13, White 0").assertIsDisplayed()
+        rule.onNodeWithTag("points-ONE", useUnmergedTree = true).assertTextEquals("13")
+        rule.onNodeWithTag("points-TWO", useUnmergedTree = true).assertTextEquals("0")
     }
 
     @Test fun equalDiscsShowADraw() {

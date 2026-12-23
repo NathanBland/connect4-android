@@ -64,7 +64,7 @@ private fun GameCard(match: Match<*>, onClick: () -> Unit) {
             }
             FittedText(stringResource(match.info.title), MaterialTheme.typography.titleMedium)
             Text(
-                stringResource(if (match.inProgress) R.string.in_progress else match.info.summary),
+                stringResource(if (match.inProgress) R.string.game_in_progress else match.info.summary),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.run { if (match.inProgress) primary else onSurfaceVariant },
                 minLines = 2,

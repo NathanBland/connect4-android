@@ -9,7 +9,7 @@
         <item>Every trapped disc, in every direction, turns over to your color. Discs that turn over don’t trap more discs.</item>
         <item>If you can’t trap any disc, your turn is skipped automatically. You can’t skip a turn by choice.</item>
         <item>The game ends when neither player can move, which is usually when the board is full. Most discs wins, and an equal count is a draw.</item>
-        <item>Whoever starts this game plays White in the next one.</item>
+        <item>Whoever started this game plays White in the next one.</item>
     </string-array>
     <string name="reversi_black">Black</string>
     <string name="reversi_white">White</string>
@@ -20,5 +20,4 @@
     <string name="reversi_open">Empty, legal move</string>
     <string name="reversi_last">last move</string>
     <string name="reversi_place">Place %1$s disc</string>
-    <string name="reversi_score">Final score: Black %1$d, White %2$d</string>
 </resources>
