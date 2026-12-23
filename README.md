@@ -1,27 +1,31 @@
-# Connect 4 for Android
+# Pass and Play
 
-Two players, one phone. Take turns dropping discs; the first to line up four wins.
+Two-player games for one Android phone: take a turn, pass it over.
 
-<img src="docs/screenshot.png" width="280" alt="Red wins with a diagonal line of four">
+<img src="docs/home.png" width="240" alt="The list of games"> <img src="docs/reversi.png" width="240" alt="A game of Reversi"> <img src="docs/rules.png" width="240" alt="The How to play sheet">
 
 Kotlin, Jetpack Compose and Material 3. Android 7.0 or newer. No ads, accounts, permissions or network access.
 
-## Rules
+## Games
 
-- The board has 7 columns and 6 rows, and each player has 21 discs.
-- Players alternate, dropping one disc into any column that isn't full.
-- The first to get four in a row horizontally, vertically or diagonally wins.
-- Whoever started this game plays second in the next.
-- If the board fills with no four in a row, it's a draw.
+| Game | Goal | Rules from |
+|---|---|---|
+| Four in a Row | Drop discs and line up four | [Milton Bradley, 1990](https://www.hasbro.com/common/instruct/ConnectFour.PDF) |
+| Pop Out | The same, but you can also pop your own discs out of the bottom | [Hasbro, 2009](https://www.hasbro.com/common/documents/dad2614d1c4311ddbd0b0800200c9a66/1EF6874419B9F36910222EB9858E8CB8.pdf) |
+@@GAMES@@
 
-The first four come from the [1990 Milton Bradley instructions](https://www.hasbro.com/common/instruct/ConnectFour.PDF). They don't mention a full board; calling it a draw is the [usual convention](https://en.wikipedia.org/wiki/Connect_Four).
+Every game has a **How to play** button with its rules. Whoever started a game goes second in the next one. Matches and win counts are saved on the phone, so you can leave a game and come back to it.
 
-App choices: Red starts the first game, and a game you abandon doesn't count, so the same player starts again. Taps are ignored until the falling disc lands, so a double tap can't play your opponent's turn.
+Where the published rules are silent, the app decides:
+
+- Four in a Row: a full board is a draw.
+- Pop Out: the same position three times is a draw.
+- All games: a game you abandon doesn't count, and taps are ignored for a moment after each move so a double tap can't play your opponent's turn.
 
 ## Install
 
-1. On the phone, download [`connect4.apk`](https://github.com/NathanBland/connect4-android/releases/latest/download/connect4.apk) from the latest release.
-2. Open it, allowing installs from that source if asked. Or, from a computer, run `adb install connect4.apk`.
+1. On the phone, download the APK from the [latest release](https://github.com/NathanBland/connect4-android/releases/latest).
+2. Open it, allowing installs from that source if asked. Or, from a computer, run `adb install` with the file.
 
 Every push also builds an APK, attached to its run under **Actions** (needs a GitHub sign-in).
 
@@ -37,6 +41,12 @@ Needs JDK 21 and the Android SDK (platform 37.2).
 ./gradlew connectedDebugAndroidTest  # needs an emulator or device; not run in CI
 ```
 
-`Game.kt` holds the rules in plain Kotlin. Its tests compare 20,000 random games with a brute-force check of all 69 possible winning lines.
+## Adding a game
 
-Connect 4 is a trademark of Hasbro. This is a personal project, not affiliated with Hasbro.
+1. Write the rules as an immutable `Position` in plain Kotlin, with every move encoded as one `Int`. Saving, restoring and undo then work by replaying moves.
+2. Describe it with a `GameInfo`: name, rules text, icon, sides and a board composable.
+3. Add it to the list in `Games.kt`.
+
+Each game's tests play thousands of random games and compare every position with a separate brute-force check of the rules.
+
+This is a personal project, not affiliated with Hasbro or any other game publisher.

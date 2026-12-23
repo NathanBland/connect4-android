@@ -21,9 +21,9 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew testDebugUnitTest lintDebug assembleRelease
-      - run: mv app/build/outputs/apk/release/app-release.apk connect4.apk
+      - run: mv app/build/outputs/apk/release/app-release.apk pass-and-play.apk
       - uses: actions/upload-artifact@v7
         with:
-          path: connect4.apk
+          path: pass-and-play.apk
           archive: false # plain APK, so a phone can open the download directly
           if-no-files-found: error
