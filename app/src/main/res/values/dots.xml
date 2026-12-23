@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="dots_title">Dots and Boxes</string>
+    <string name="dots_summary">Draw lines and claim the most boxes</string>
+    <string-array name="dots_rules">
+        <item>Claim more boxes than the other player.</item>
+        <item>Take turns drawing one line between two dots that are next to each other, across or down.</item>
+        <item>Tap the gap between two dots to draw a line there.</item>
+        <item>Draw the fourth side of a box to claim it, no matter who drew the other three.</item>
+        <item>After claiming a box you must draw another line. One line can claim two boxes at once.</item>
+        <item>The game ends when all 60 lines are drawn. There are 25 boxes, so somebody always wins.</item>
+        <item>Whoever started this game goes second in the next one.</item>
+    </string-array>
+    <string name="dots_blue">Blue</string>
+    <string name="dots_orange">Orange</string>
+    <string name="dots_again">%1$s scored and goes again</string>
+    <string name="dots_horizontal">Horizontal line, row %1$d, column %2$d</string>
+    <string name="dots_vertical">Vertical line, row %1$d, column %2$d</string>
+    <string name="dots_open">Not drawn</string>
+    <string name="dots_drawn">Drawn by %1$s</string>
+    <string name="dots_draw">Draw line</string>
+    <string name="dots_box">Box, row %1$d, column %2$d</string>
+    <string name="dots_claimed">Claimed by %1$s</string>
+</resources>
