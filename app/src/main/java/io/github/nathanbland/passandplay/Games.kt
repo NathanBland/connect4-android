@@ -1,5 +1,6 @@
 package io.github.nathanbland.passandplay
 
+import io.github.nathanbland.passandplay.checkers.Checkers
 import io.github.nathanbland.passandplay.chess.Chess
 import io.github.nathanbland.passandplay.dots.DotsAndBoxes
 import io.github.nathanbland.passandplay.fourinarow.FourInARow
@@ -15,6 +16,7 @@ val GAMES: List<GameInfo<*>> = listOf(
     PopOut,
     Gomoku,
     Reversi,
+    Checkers,
     Chess,
     DotsAndBoxes,
     Ultimate,
