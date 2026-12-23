@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="ultimate_title">Ultimate Tic-Tac-Toe</string>
+    <string name="ultimate_summary">Nine boards in one, and every move matters</string>
+    <string-array name="ultimate_rules">
+        <item>Win three small boards in a row: across, down or diagonally.</item>
+        <item>The big board holds nine small tic-tac-toe boards. X moves first. Take turns tapping an empty square.</item>
+        <item>Where you play decides where your opponent goes next. Play the top right square of any small board and they must play in the top right board.</item>
+        <item>The boards you may use are lit up.</item>
+        <item>If you are sent to a board that is already won or full, you may play in any open board.</item>
+        <item>Three of your marks in a row wins a small board. No one can play there again.</item>
+        <item>A small board that fills up with no three in a row counts for neither player.</item>
+        <item>If no small board is left to play and no one has three in a row, it’s a draw, even if one player won more boards.</item>
+        <item>Whoever started this game plays O in the next one.</item>
+    </string-array>
+    <string name="ultimate_x">X</string>
+    <string name="ultimate_o">O</string>
+    <string name="ultimate_anywhere">Play in any open board</string>
+    <string name="ultimate_here">Play in the %1$s board</string>
+    <string-array name="ultimate_places">
+        <item>top left</item>
+        <item>top middle</item>
+        <item>top right</item>
+        <item>middle left</item>
+        <item>center</item>
+        <item>middle right</item>
+        <item>bottom left</item>
+        <item>bottom middle</item>
+        <item>bottom right</item>
+    </string-array>
+    <string-array name="ultimate_boards">
+        <item>Top left board</item>
+        <item>Top middle board</item>
+        <item>Top right board</item>
+        <item>Middle left board</item>
+        <item>Center board</item>
+        <item>Middle right board</item>
+        <item>Bottom left board</item>
+        <item>Bottom middle board</item>
+        <item>Bottom right board</item>
+    </string-array>
+    <string name="ultimate_cell">%1$s, row %2$d, column %3$d</string>
+    <string name="ultimate_empty">Empty</string>
+    <string name="ultimate_place">Place mark</string>
+    <string name="ultimate_won_x">Won by X</string>
+    <string name="ultimate_won_o">Won by O</string>
+    <string name="ultimate_drawn">Drawn</string>
+    <string name="ultimate_playable">Play here</string>
+    <string name="ultimate_waiting">Not this turn</string>
+</resources>
