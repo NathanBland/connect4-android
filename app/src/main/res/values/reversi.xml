@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="reversi_title">Reversi</string>
+    <string name="reversi_summary">Trap discs to turn them your color</string>
+    <string-array name="reversi_rules">
+        <item>Finish with more discs of your color on the board than the other player.</item>
+        <item>Black moves first. Take turns: tap a square marked with a dot to place a disc.</item>
+        <item>A move must trap at least one of the other player’s discs in a straight line between your new disc and another of yours: across, up and down, or diagonally.</item>
+        <item>Every trapped disc, in every direction, turns over to your color. Discs that turn over don’t trap more discs.</item>
+        <item>If you can’t trap any disc, your turn is skipped automatically. You can’t skip a turn by choice.</item>
+        <item>The game ends when neither player can move, which is usually when the board is full. Most discs wins, and an equal count is a draw.</item>
+        <item>Whoever starts this game plays White in the next one.</item>
+    </string-array>
+    <string name="reversi_black">Black</string>
+    <string name="reversi_white">White</string>
+    <string name="reversi_passed">%1$s has no moves, so %2$s goes again</string>
+    <string name="reversi_square">Row %1$d, column %2$d</string>
+    <string name="reversi_disc">%1$s disc</string>
+    <string name="reversi_empty">Empty</string>
+    <string name="reversi_open">Empty, legal move</string>
+    <string name="reversi_last">last move</string>
+    <string name="reversi_place">Place %1$s disc</string>
+    <string name="reversi_score">Final score: Black %1$d, White %2$d</string>
+</resources>
