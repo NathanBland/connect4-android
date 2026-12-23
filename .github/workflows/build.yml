@@ -24,6 +24,6 @@ jobs:
       - run: mv app/build/outputs/apk/release/app-release.apk connect4.apk
       - uses: actions/upload-artifact@v7
         with:
-          name: connect4-apk
           path: connect4.apk
+          archive: false # plain APK, so a phone can open the download directly
           if-no-files-found: error

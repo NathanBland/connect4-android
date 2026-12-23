@@ -107,7 +107,10 @@ fun GameScreen(state: MatchState, onDrop: (Int) -> Boolean, onNewGame: () -> Uni
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     if (compact) {
-                        Row(verticalAlignment = Alignment.CenterVertically) {
+                        Row(
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
                             Status(state.game, Modifier.weight(1f))
                             newGame()
                         }
