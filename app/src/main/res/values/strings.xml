@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Connect 4</string>
+    <string name="red">Red</string>
+    <string name="yellow">Yellow</string>
+    <string name="turn">%1$s’s turn</string>
+    <string name="wins">%1$s wins!</string>
+    <string name="draw">It’s a draw</string>
+    <string name="new_game">New game</string>
+    <plurals name="win_count">
+        <item quantity="one">%1$d win</item>
+        <item quantity="other">%1$d wins</item>
+    </plurals>
+    <string name="confirm_title">Start over?</string>
+    <string name="confirm_text">This game isn’t finished. The board will be cleared.</string>
+    <string name="confirm_yes">Start over</string>
+    <string name="confirm_no">Keep playing</string>
+    <string name="column">Column %1$d</string>
+    <string name="column_empty">Empty</string>
+    <string name="column_full">Full</string>
+    <string name="column_contents">From the bottom: %1$s</string>
+    <string name="drop_disc">Drop %1$s disc</string>
+</resources>

@@ -1,0 +1,29 @@
+name: Build
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v6
+      - run: ./gradlew testDebugUnitTest lintDebug assembleRelease
+      - run: mv app/build/outputs/apk/release/app-release.apk connect4.apk
+      - uses: actions/upload-artifact@v7
+        with:
+          name: connect4-apk
+          path: connect4.apk
+          if-no-files-found: error
