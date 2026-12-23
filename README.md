@@ -20,8 +20,10 @@ App choices: Red starts the first game, and a game you abandon doesn't count, so
 
 ## Install
 
-1. On the phone, sign in to GitHub in a browser, open the latest successful run under **Actions** and download `connect4.apk`.
+1. On the phone, download [`connect4.apk`](https://github.com/NathanBland/connect4-android/releases/latest/download/connect4.apk) from the latest release.
 2. Open it, allowing installs from that source if asked. Or, from a computer, run `adb install connect4.apk`.
+
+Every push also builds an APK, attached to its run under **Actions** (needs a GitHub sign-in).
 
 The APK is signed with a throwaway debug key that differs on each build machine. If an update won't install, uninstall the old version first. Publishing to a store would need a real signing key.
 
