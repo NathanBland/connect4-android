@@ -288,7 +288,7 @@ private fun RulesSheet(info: GameInfo<*>, onDismiss: () -> Unit) {
 
 /** One line of text that shrinks instead of wrapping when large fonts would not fit. */
 @Composable
-private fun FittedText(text: String, style: TextStyle, modifier: Modifier = Modifier) {
+internal fun FittedText(text: String, style: TextStyle, modifier: Modifier = Modifier) {
     Text(
         text,
         modifier,

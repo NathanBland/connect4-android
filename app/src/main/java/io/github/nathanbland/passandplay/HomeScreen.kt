@@ -62,7 +62,7 @@ private fun GameCard(match: Match<*>, onClick: () -> Unit) {
             Canvas(Modifier.padding(bottom = 8.dp).size(72.dp).clip(RoundedCornerShape(16.dp))) {
                 match.info.icon(this)
             }
-            Text(stringResource(match.info.title), style = MaterialTheme.typography.titleMedium)
+            FittedText(stringResource(match.info.title), MaterialTheme.typography.titleMedium)
             Text(
                 stringResource(if (match.inProgress) R.string.in_progress else match.info.summary),
                 style = MaterialTheme.typography.bodyMedium,

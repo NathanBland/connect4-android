@@ -24,7 +24,7 @@ Where the published rules are silent, the app decides:
 
 ## Install
 
-1. On the phone, download the APK from the [latest release](https://github.com/NathanBland/connect4-android/releases/latest).
+1. On the phone, download the APK from the [latest release](https://github.com/NathanBland/pass-and-play/releases/latest).
 2. Open it, allowing installs from that source if asked. Or, from a computer, run `adb install` with the file.
 
 Every push also builds an APK, attached to its run under **Actions** (needs a GitHub sign-in).
