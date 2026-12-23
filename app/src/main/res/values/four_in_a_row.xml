@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="four_title">Four in a Row</string>
+    <string name="four_summary">Drop discs and line up four</string>
+    <string-array name="four_rules">
+        <item>Be the first to line up four of your discs in a row: across, down or diagonally.</item>
+        <item>Take turns. Tap a column to drop a disc into it.</item>
+        <item>The disc falls to the lowest empty slot. A full column can’t be used.</item>
+        <item>If the board fills up with no four in a row, it’s a draw.</item>
+        <item>Whoever started this game goes second in the next one.</item>
+    </string-array>
+    <string name="four_red">Red</string>
+    <string name="four_yellow">Yellow</string>
+    <string name="four_column">Column %1$d</string>
+    <string name="four_empty">Empty</string>
+    <string name="four_full">Full</string>
+    <string name="four_contents">From the bottom: %1$s</string>
+    <string name="four_drop">Drop %1$s disc</string>
+
+    <string name="popout_title">Pop Out</string>
+    <string name="popout_summary">Four in a Row, but discs can leave too</string>
+    <string-array name="popout_rules">
+        <item>Be the first to line up four of your discs in a row: across, down or diagonally.</item>
+        <item>On your turn, either drop a disc or pop one out.</item>
+        <item>To drop, tap a column that isn’t full.</item>
+        <item>To pop, tap one of your own discs in the bottom row, marked with an arrow. It falls out and everything above it moves down.</item>
+        <item>If a pop gives both players four in a row, the player who popped wins.</item>
+        <item>It’s a draw if the same position comes up three times.</item>
+    </string-array>
+    <string name="popout_pop">Pop %1$s disc out of column %2$d</string>
+</resources>

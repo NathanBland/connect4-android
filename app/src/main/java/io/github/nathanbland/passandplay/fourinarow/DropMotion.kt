@@ -1,4 +1,4 @@
-package io.github.nathanbland.connect4
+package io.github.nathanbland.passandplay.fourinarow
 
 import kotlin.math.sqrt
 

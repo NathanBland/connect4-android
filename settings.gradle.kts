@@ -12,5 +12,5 @@ dependencyResolutionManagement {
         mavenCentral()
     }
 }
-rootProject.name = "connect4"
+rootProject.name = "pass-and-play"
 include(":app")

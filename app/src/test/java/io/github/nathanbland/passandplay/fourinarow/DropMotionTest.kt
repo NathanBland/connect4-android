@@ -1,4 +1,4 @@
-package io.github.nathanbland.connect4
+package io.github.nathanbland.passandplay.fourinarow
 
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
