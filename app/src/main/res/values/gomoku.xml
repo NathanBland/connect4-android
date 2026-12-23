@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gomoku_title">Five in a Row</string>
+    <string name="gomoku_summary">Gomoku: line up five stones</string>
+    <string-array name="gomoku_rules">
+        <item>Be the first to line up five of your stones in a row: across, down or diagonally. More than five also wins.</item>
+        <item>Black moves first. Take turns placing one stone.</item>
+        <item>Stones go where two lines cross, not inside the squares. Tap an empty crossing to place yours.</item>
+        <item>Stones never move and are never taken off the board.</item>
+        <item>If the board fills up with no five in a row, it’s a draw.</item>
+        <item>Whoever started this game plays White in the next one.</item>
+    </string-array>
+    <string name="gomoku_black">Black</string>
+    <string name="gomoku_white">White</string>
+    <string name="gomoku_point">Row %1$d, column %2$d</string>
+    <string name="gomoku_empty">Empty</string>
+    <string name="gomoku_black_stone">Black stone</string>
+    <string name="gomoku_white_stone">White stone</string>
+    <string name="gomoku_black_last">Black stone, last move</string>
+    <string name="gomoku_white_last">White stone, last move</string>
+    <string name="gomoku_place">Place stone</string>
+</resources>
