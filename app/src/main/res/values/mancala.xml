@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="mancala_title">Mancala</string>
+    <string name="mancala_summary">Sow seeds and fill your store</string>
+    <string-array name="mancala_rules">
+        <item>Finish with more seeds in your store than the other player.</item>
+        <item>Red owns the six pits along the bottom and the store on the right. Blue owns the six along the top and the store on the left. Every pit starts with four seeds.</item>
+        <item>On your turn, tap one of your pits that has seeds. They are dropped one at a time into the holes that follow, counterclockwise.</item>
+        <item>You drop seeds into your own store on the way, but skip the other player’s store.</item>
+        <item>If your last seed lands in your store, you take another turn.</item>
+        <item>If your last seed lands in an empty pit on your side and the pit across from it has seeds, you capture that seed and all the seeds across into your store.</item>
+        <item>The game ends when all six pits on either side are empty. Seeds left in pits go to the store on their own side.</item>
+        <item>The most seeds wins. With 24 each, it’s a draw.</item>
+        <item>Whoever started this game goes second in the next one.</item>
+    </string-array>
+    <string name="mancala_red">Red</string>
+    <string name="mancala_blue">Blue</string>
+    <string name="mancala_again">%1$s goes again</string>
+    <plurals name="mancala_captured">
+        <item quantity="one">%1$s captured %2$d seed</item>
+        <item quantity="other">%1$s captured %2$d seeds</item>
+    </plurals>
+    <plurals name="mancala_seeds">
+        <item quantity="one">%1$d seed</item>
+        <item quantity="other">%1$d seeds</item>
+    </plurals>
+    <string name="mancala_pit">%1$s pit %2$d</string>
+    <string name="mancala_store">%1$s store</string>
+    <string name="mancala_sow">Sow seeds</string>
+</resources>
