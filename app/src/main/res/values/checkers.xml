@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="checkers_title">Checkers</string>
+    <string name="checkers_summary">Jump every piece, or block them all</string>
+    <string-array name="checkers_rules">
+        <item>Win by leaving the other player with no move: capture all their pieces, or block them.</item>
+        <item>Red sits at the bottom and moves first. All pieces stay on the dark squares.</item>
+        <item>Tap a ringed piece, then tap a dot to move it there. Tap the piece again to put it down.</item>
+        <item>A man moves one square diagonally, forward only.</item>
+        <item>To capture, jump diagonally over a neighboring enemy piece to the empty square just beyond. Men jump forward only.</item>
+        <item>If you can jump, you must. When there is a choice, take whichever jump you like.</item>
+        <item>If the same piece can then jump again, it must, one tap for each jump.</item>
+        <item>A man that reaches the far row becomes a king, marked with a crown. That ends the turn, even if it could jump again.</item>
+        <item>A king moves and jumps one diagonal step forward or backward.</item>
+        <item>It’s a draw if the same position, with the same player to move, comes up three times.</item>
+        <item>It’s also a draw if each player takes 40 turns in a row without any capture and without moving a man (only kings move).</item>
+        <item>Whoever started this game plays White in the next one.</item>
+    </string-array>
+    <string name="checkers_red">Red</string>
+    <string name="checkers_white">White</string>
+    <string name="checkers_must_jump">%1$s must jump</string>
+    <string name="checkers_keep_jumping">Keep jumping</string>
+    <string name="checkers_repetition">Same position three times</string>
+    <string name="checkers_forty">40 moves each with no progress</string>
+    <string name="checkers_square">Row %1$d, column %2$d</string>
+    <string name="checkers_empty">Empty</string>
+    <string name="checkers_man">man</string>
+    <string name="checkers_king">king</string>
+    <string name="checkers_selected">selected</string>
+    <string name="checkers_can_move">can move</string>
+    <string name="checkers_destination">Can move here</string>
+    <string name="checkers_select">Select piece</string>
+    <string name="checkers_clear">Clear selection</string>
+    <string name="checkers_move">Move here</string>
+</resources>
