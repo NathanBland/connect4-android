@@ -15,6 +15,8 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.launch
 import java.io.IOException
+import java.security.SecureRandom
+import java.util.Locale
 
 /** Where the optional two-phone mode has got to. Nothing here runs until somebody opens it. */
 sealed interface Stage {
@@ -25,16 +27,37 @@ sealed interface Stage {
     data class Finding(val phones: List<Phone>, val searching: Boolean) : Stage
     data class Connecting(val phone: Phone) : Stage
 
+    /** Waiting for somebody to enter [code]. */
+    data class Inviting(val code: String) : Stage
+
     /** Lasts through dropped connections, until somebody leaves. */
     data class Playing(val session: Session, val peerName: String) : Stage
 }
 
-enum class Problem { UNREACHABLE, LEFT, DIFFERENT_VERSION, NOT_READY }
+enum class Problem { UNREACHABLE, LEFT, DIFFERENT_VERSION, NOT_READY, NO_INTERNET, NO_SUCH_CODE, NO_ROUTE }
+
+/** A connection that failed for a reason worth telling the player. */
+class Unreachable(val why: Problem) : IOException(why.name)
+
+/** Codes leave out letters and digits that look alike. A new one is made for every invitation. */
+object Code {
+    private const val SYMBOLS = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
+    const val LENGTH = 6
+
+    fun new(): String = SecureRandom().let { random -> String(CharArray(LENGTH) { SYMBOLS[random.nextInt(SYMBOLS.length)] }) }
+
+    /** The code in what somebody typed, however they spaced it, or null if there is none. */
+    fun parse(text: String): String? = text.uppercase(Locale.ROOT).filter { it.isLetterOrDigit() }
+        .takeIf { code -> code.length == LENGTH && code.all { it in SYMBOLS } }
+
+    fun show(code: String) = code.chunked(LENGTH / 2).joinToString("-")
+}
 
 /** Connects two phones, and keeps them connected until one of them leaves. */
 @Stable
 class TwoPhones(
     private val radio: Radio,
+    private val internet: Internet,
     private val games: List<GameInfo<*>>,
     private val store: MatchStore,
     private val now: () -> Long,
@@ -55,6 +78,7 @@ class TwoPhones(
     private var job: Job? = null
     private var pipe: Pipe? = null
     private var lastPeer: String? = null
+    private var failure = Problem.UNREACHABLE
 
     fun open() = move(Stage.Choosing)
 
@@ -68,6 +92,15 @@ class TwoPhones(
     }
 
     fun waitForPhone() = move(Stage.Waiting) { keepPlaying(host = true) { radio.listen() } }
+
+    fun invite() {
+        val code = Code.new()
+        move(Stage.Inviting(code)) { keepPlaying(host = true) { internet.listen(code) } }
+    }
+
+    fun join(code: String) = move(Stage.Connecting(Phone(Code.show(code), code))) {
+        keepPlaying(host = false) { internet.dial(code) }
+    }
 
     fun findPhones() = move(Stage.Finding(emptyList(), true)) {
         val found = attempt { radio.scan().collect { stage = Stage.Finding(it, true) } }
@@ -96,7 +129,8 @@ class TwoPhones(
     /** The result, or null if it didn't work out. */
     private suspend fun <T> attempt(block: suspend () -> T): T? = try {
         block()
-    } catch (_: IOException) {
+    } catch (e: IOException) {
+        failure = (e as? Unreachable)?.why ?: Problem.UNREACHABLE
         // Cancelling closes the socket, which can surface here first as a failure.
         currentCoroutineContext().ensureActive()
         null
@@ -111,7 +145,7 @@ class TwoPhones(
             val connection = attempt(connect)
             if (problem == Problem.NOT_READY) return stop(Problem.NOT_READY)
             if (connection == null) {
-                if (session == null) return stop(Problem.UNREACHABLE)
+                if (session == null) return stop(failure)
                 delay(RETRY_MILLIS)
                 continue
             }

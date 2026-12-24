@@ -22,6 +22,8 @@ import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -32,6 +34,7 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,9 +50,13 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import androidx.core.content.ContextCompat
 import io.github.nathanbland.passandplay.GameGrid
@@ -59,11 +66,15 @@ import io.github.nathanbland.passandplay.R
 @Composable
 fun TwoPhonesScreen(
     phones: TwoPhones,
+    bluetooth: Boolean = true,
+    internet: Boolean = true,
     /** Gets Bluetooth ready, asking for whatever it needs, and then waits or searches. */
     start: (waiting: Boolean) -> Unit = rememberBluetoothStart(phones),
 ) {
     val stage = phones.stage
     if (stage is Stage.Playing) return Lobby(phones, stage)
+    // Kept here so that a code that didn't work can be corrected.
+    var typed by rememberSaveable { mutableStateOf("") }
     val back = { if (stage == Stage.Choosing) phones.leave() else phones.open() }
     BackHandler(onBack = back)
     Column(
@@ -82,6 +93,7 @@ fun TwoPhonesScreen(
                 Text(stringResource(R.string.phones_waiting_hint), style = MaterialTheme.typography.bodyMedium)
                 CancelButton(phones::open)
             }
+            is Stage.Inviting -> Inviting(stage.code, phones::open)
             is Stage.Connecting -> {
                 Busy(stringResource(R.string.phones_connecting, stage.phone.name))
                 CancelButton(phones::open)
@@ -90,8 +102,16 @@ fun TwoPhonesScreen(
             else -> {
                 Text(stringResource(R.string.phones_intro), style = MaterialTheme.typography.bodyLarge)
                 phones.problem?.let { ProblemCard(it) }
-                Button({ start(true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.phones_wait)) }
-                FilledTonalButton({ start(false) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.phones_find)) }
+                if (bluetooth) {
+                    Section(stringResource(R.string.phones_nearby), stringResource(R.string.phones_nearby_hint))
+                    Button({ start(true) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.phones_wait)) }
+                    FilledTonalButton({ start(false) }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.phones_find)) }
+                }
+                if (internet) {
+                    Section(stringResource(R.string.phones_online), stringResource(R.string.phones_online_hint))
+                    Button(phones::invite, Modifier.fillMaxWidth()) { Text(stringResource(R.string.phones_invite)) }
+                    CodeField(typed, { typed = it }, phones::join)
+                }
             }
         }
     }
@@ -113,6 +133,65 @@ private fun ColumnScope.Busy(text: String) {
         style = MaterialTheme.typography.titleMedium,
     )
     LinearProgressIndicator(Modifier.fillMaxWidth().align(Alignment.CenterHorizontally))
+}
+
+@Composable
+private fun Section(title: String, hint: String) {
+    Column(Modifier.padding(top = 8.dp)) {
+        Text(title, Modifier.semantics { heading() }, style = MaterialTheme.typography.titleLarge)
+        Text(
+            hint,
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
+}
+
+@Composable
+private fun CodeField(text: String, onType: (String) -> Unit, onJoin: (String) -> Unit) {
+    val code = Code.parse(text)
+    val join = { if (code != null) onJoin(code) }
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
+        OutlinedTextField(
+            text,
+            { onType(it.take(MAX_TYPED)) },
+            Modifier.weight(1f).testTag("code"),
+            label = { Text(stringResource(R.string.phones_code)) },
+            singleLine = true,
+            keyboardOptions = KeyboardOptions(
+                capitalization = KeyboardCapitalization.Characters,
+                autoCorrectEnabled = false,
+                imeAction = ImeAction.Go,
+            ),
+            keyboardActions = KeyboardActions(onGo = { join() }),
+        )
+        FilledTonalButton(join, enabled = code != null) { Text(stringResource(R.string.phones_join)) }
+    }
+}
+
+@Composable
+private fun ColumnScope.Inviting(code: String, onCancel: () -> Unit) {
+    val context = LocalContext.current
+    val shown = Code.show(code)
+    Busy(stringResource(R.string.phones_inviting))
+    Text(
+        shown,
+        // Read out one character at a time.
+        Modifier.align(Alignment.CenterHorizontally).keepScreenOn().testTag("invitation").semantics {
+            contentDescription = code.toList().joinToString(" ")
+        },
+        style = MaterialTheme.typography.displayMedium,
+        fontFamily = FontFamily.Monospace,
+    )
+    Text(stringResource(R.string.phones_inviting_hint), style = MaterialTheme.typography.bodyMedium)
+    Row(horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+        val message = stringResource(R.string.phones_message, shown)
+        Button(onClick = {
+            val send = Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, message)
+            context.startActivity(Intent.createChooser(send, null))
+        }) { Text(stringResource(R.string.phones_share)) }
+        CancelButton(onCancel)
+    }
 }
 
 @Composable
@@ -153,6 +232,9 @@ private fun ProblemCard(problem: Problem) {
                         Problem.LEFT -> R.string.phones_left
                         Problem.DIFFERENT_VERSION -> R.string.phones_version
                         Problem.NOT_READY -> R.string.phones_not_ready
+                        Problem.NO_INTERNET -> R.string.phones_no_internet
+                        Problem.NO_SUCH_CODE -> R.string.phones_no_code
+                        Problem.NO_ROUTE -> R.string.phones_no_route
                     },
                 ),
                 style = MaterialTheme.typography.bodyLarge,
@@ -258,6 +340,7 @@ private fun rememberBluetoothStart(phones: TwoPhones): (waiting: Boolean) -> Uni
     }
 }
 
+private const val MAX_TYPED = 12
 private const val VISIBLE_SECONDS = 300
 
 private fun Context.has(permission: String) =

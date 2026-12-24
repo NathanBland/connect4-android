@@ -45,6 +45,21 @@ class TwoPhonesTest {
             pipe(withContext(Dispatchers.IO) { Socket(InetAddress.getLoopbackAddress(), port()) }, phone.name)
     }
 
+    /** Codes work like phones do, except that only the right one is answered. */
+    private inner class FakeInternet(private val radio: Radio) : Internet {
+        override suspend fun listen(code: String): Pipe {
+            expected = code
+            return radio.listen()
+        }
+
+        override suspend fun dial(code: String): Pipe {
+            if (code != expected) throw Unreachable(Problem.NO_SUCH_CODE)
+            return radio.dial(somewhere)
+        }
+    }
+
+    private var expected: String? = null
+
     private class MapStore : MatchStore {
         val map = mutableMapOf<String, String>()
         override fun get(id: String) = map[id]
@@ -60,7 +75,7 @@ class TwoPhonesTest {
     private val somewhere = Phone("Host phone", "host")
 
     private fun CoroutineScope.phone(radio: Radio, id: String, store: MatchStore) =
-        TwoPhones(radio, GAMES, store, { time += 10_000; time }, { id }, this)
+        TwoPhones(radio, FakeInternet(radio), GAMES, store, { time += 10_000; time }, { id }, this)
 
     private suspend fun until(what: String, condition: () -> Boolean) = try {
         withTimeout(8_000) { while (!condition()) delay(5) }
@@ -97,6 +112,36 @@ class TwoPhonesTest {
         until("reply arrives") { host.session!!.match("four").moves == listOf(3, 4) }
         assertEquals("0;0,0;3,4", hostStore["bbb/four"])
         assertEquals("0;0,0;3,4", guestStore["aaa/four"])
+    }
+
+    @Test fun `two phones meet by code and find their old games again`() = test { host, guest ->
+        meet(host, guest)
+        host.session!!.play(host.session!!.match("four"), 3)
+        until("move arrives") { guest.session!!.match("four").moves == listOf(3) }
+        guest.leave()
+        until("host is told") { host.problem == Problem.LEFT }
+
+        port = 1
+        // This time the other way around, and over the internet.
+        guest.invite()
+        until("a code is up") { port != 1 }
+        host.join("AAAAAA")
+        until("a wrong code is refused") { host.problem == Problem.NO_SUCH_CODE }
+        assertEquals(Stage.Choosing, host.stage)
+        host.join((guest.stage as Stage.Inviting).code)
+        until("both are playing") { host.session?.connected == true && guest.session?.connected == true }
+        assertEquals(listOf(3), host.session!!.match("four").moves)
+        assertTrue(guest.session!!.play(guest.session!!.match("four"), 4))
+        until("reply arrives") { host.session!!.match("four").moves == listOf(3, 4) }
+    }
+
+    @Test fun `codes are easy to pass on`() {
+        repeat(1_000) {
+            val code = Code.new()
+            assertEquals(code, Code.parse(code))
+            assertEquals(code, Code.parse(" ${Code.show(code).lowercase()} "))
+        }
+        for (bad in listOf("", "ABCDE", "ABCDEFG", "ABCDE0", "ABCDEÉ", "ABC-DE")) assertEquals(bad, null, Code.parse(bad))
     }
 
     @Test fun `a dropped connection comes back by itself with the game intact`() = test { host, guest ->

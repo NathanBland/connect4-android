@@ -13,8 +13,8 @@ android {
         applicationId = "io.github.nathanbland.passandplay"
         minSdk = 24
         targetSdk = 37
-        versionCode = 4
-        versionName = "2.2"
+        versionCode = 5
+        versionName = "2.3"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
 
@@ -22,7 +22,7 @@ android {
         release {
             isMinifyEnabled = true
             isShrinkResources = true
-            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"))
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
             // Signed with the debug key so the APK can be sideloaded. Not suitable for a store.
             signingConfig = signingConfigs.getByName("debug")
         }
@@ -34,6 +34,14 @@ android {
     }
 
     buildFeatures { compose = true }
+
+    packaging {
+        jniLibs {
+            // Compressed, WebRTC takes less than half the download. Other processors do without it.
+            useLegacyPackaging = true
+            excludes += setOf("lib/x86/libjingle*", "lib/x86_64/libjingle*")
+        }
+    }
 
     lint {
         warningsAsErrors = true
@@ -49,6 +57,9 @@ dependencies {
     implementation(libs.activity.compose)
     implementation(libs.lifecycle.viewmodel.compose)
     implementation(libs.lifecycle.viewmodel.savedstate)
+
+    implementation(libs.webrtc)
+    implementation(libs.okhttp)
 
     testImplementation(libs.junit)
 

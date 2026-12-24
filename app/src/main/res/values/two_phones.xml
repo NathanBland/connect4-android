@@ -2,8 +2,23 @@
 <resources>
     <string name="phones_title">Play on two phones</string>
     <string name="phones_offer">Play on two phones</string>
-    <string name="phones_offer_hint">Optional, over Bluetooth</string>
-    <string name="phones_intro">Both phones need this app and Bluetooth, and should be in the same room. No internet or account needed. One of you waits, and the other finds them.</string>
+    <string name="phones_offer_hint">Optional, nearby or over the internet</string>
+    <string name="phones_intro">Each of you uses your own phone, with this app on both. No account needed.</string>
+    <string name="phones_nearby">In the same room</string>
+    <string name="phones_nearby_hint">Over Bluetooth. One of you waits, and the other finds them.</string>
+    <string name="phones_online">Over the internet</string>
+    <string name="phones_online_hint">One of you gets a code, and the other enters it. The phones connect directly, so each can learn the other’s internet address.</string>
+    <string name="phones_invite">Get a code</string>
+    <string name="phones_code">Other player’s code</string>
+    <string name="phones_join">Join</string>
+    <string name="phones_friend">your friend</string>
+    <string name="phones_inviting">Waiting for the other player</string>
+    <string name="phones_inviting_hint">Send them this code, then come back here. They can only join while this screen is open.</string>
+    <string name="phones_share">Share the code</string>
+    <string name="phones_message">Play with me in Pass and Play! Open Play on two phones and enter the code %1$s. Get the app: https://github.com/NathanBland/pass-and-play/releases/latest</string>
+    <string name="phones_no_internet">Couldn’t reach the service that connects players. Check your internet connection, then try again.</string>
+    <string name="phones_no_code">Nobody is waiting with that code. Check it, and make sure the code is still on the other player’s screen.</string>
+    <string name="phones_no_route">The phones couldn’t reach each other. Some networks don’t allow it, mobile data most of all. Try again with one or both of you on Wi-Fi.</string>
     <string name="phones_wait">Wait for the other phone</string>
     <string name="phones_find">Find the other phone</string>
     <string name="phones_back">Back</string>

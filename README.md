@@ -1,10 +1,10 @@
 # Pass and Play
 
-Two-player games for one Android phone: take a turn, pass it over. Or, if you'd rather, use two phones over Bluetooth.
+Two-player games for one Android phone: take a turn, pass it over. Or, if you'd rather, use two phones, nearby or over the internet.
 
 <img src="docs/home.png" width="240" alt="The list of games"> <img src="docs/reversi.png" width="240" alt="A game of Reversi"> <img src="docs/rules.png" width="240" alt="The How to play sheet">
 
-Kotlin, Jetpack Compose and Material 3. Android 7.0 or newer. No ads, accounts or internet access. Sharing one phone needs no permissions.
+Kotlin, Jetpack Compose and Material 3. Android 7.0 or newer. No ads or accounts. Sharing one phone needs no permissions and never goes online.
 
 ## Games
 
@@ -34,14 +34,25 @@ Where the published rules are silent or need a referee, the app decides:
 
 ## Two phones (optional)
 
-**Play on two phones**, below the games, connects two phones in the same room over Bluetooth. No pairing or internet is needed.
+**Play on two phones** is below the games. Pick a game on either phone and it opens on both. Each player can only move on their own turn, and Chess, Checkers and Mancala turn the board to face each player.
 
-1. On one phone, tap **Wait for the other phone**. On the other, tap **Find the other phone** and pick the first one.
-2. Pick a game on either phone. It opens on both, and each player can only move on their own turn. Chess, Checkers and Mancala turn the board to face each player.
+Undoing a move or abandoning a game asks the other player first. If the connection drops, the phones reconnect by themselves. These games are saved separately from the ones on a shared phone, and come back the next time the same two phones connect, whichever way they do it. Both phones need compatible versions of the app.
 
-Undoing a move or abandoning a game asks the other player first. If the connection drops, the phones reconnect by themselves. These games are saved separately from the ones on a shared phone, and come back the next time the same two phones connect.
+### In the same room, over Bluetooth
 
-Android asks for the Nearby devices permission the first time you use this (Location on Android 11 and older, to find phones). Both phones need compatible versions of the app. The connection isn't encrypted; it only carries phone names, a random ID and game moves.
+On one phone, tap **Wait for the other phone**. On the other, tap **Find the other phone** and pick the first one. No pairing or internet is needed.
+
+Android asks for the Nearby devices permission the first time (Location on Android 11 and older, to find phones). The connection isn't encrypted; it only carries phone names, a random ID and game moves.
+
+### Over the internet
+
+On one phone, tap **Get a code** and send the code to the other player, who enters it and taps **Join**. The code only works while it is on screen.
+
+- The phones connect directly to each other with [WebRTC](https://webrtc.org), which encrypts the connection.
+- The free public [PeerJS](https://peerjs.com) server introduces them. It sees the code and both internet addresses, but not the games. If it is down, new connections aren't possible.
+- Public STUN servers from Google and Cloudflare tell each phone its own internet address. The other player's phone learns it too.
+- There is no relay server, so some networks can't connect, most often when both phones are on mobile data. Wi-Fi on one or both usually helps.
+- Only ARM phones have this option, which is nearly all of them.
 
 ## Install
 
@@ -68,8 +79,10 @@ Needs JDK 21 and the Android SDK (platform 37.2).
 2. Describe it with a `GameInfo`: name, rules text, icon, sides and a board composable.
 3. Add it to the list in `Games.kt`.
 
-Two-phone play needs nothing more: it sends the same `Int` moves. If the board has a near and a far side, wrap it in `Facing`.
+Two-phone play needs nothing more: both kinds of connection send the same `Int` moves. If the board has a near and a far side, wrap it in `Facing`.
 
 Each game's tests play thousands of random games and compare every position with a separate brute-force check of the rules. Chess, Checkers and Reversi are also checked against published counts of the positions reachable after a given number of moves.
 
 This is a personal project, not affiliated with Hasbro or any other game publisher.
+
+Includes [WebRTC](https://webrtc.org) (BSD license, built by [webrtc-sdk](https://github.com/webrtc-sdk/android)) and [OkHttp](https://square.github.io/okhttp/) (Apache 2.0).

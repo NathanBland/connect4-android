@@ -69,10 +69,10 @@ private fun App(model: AppViewModel) {
             Screen.Home -> HomeScreen(
                 model.matches,
                 onOpen = model::open,
-                onTwoPhones = if (model.canUseTwoPhones) phones::open else null,
+                onTwoPhones = if (model.canUseBluetooth || model.canUseInternet) phones::open else null,
             )
             is Screen.Game -> GameScreen(shown.match, shown.session, onBack = closeGame)
-            Screen.Phones -> TwoPhonesScreen(phones)
+            Screen.Phones -> TwoPhonesScreen(phones, model.canUseBluetooth, model.canUseInternet)
         }
     }
     if (session != null) FavorDialog(session)

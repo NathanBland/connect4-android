@@ -11,7 +11,9 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import io.github.nathanbland.passandplay.phones.BluetoothRadio
+import io.github.nathanbland.passandplay.phones.PeerJs
 import io.github.nathanbland.passandplay.phones.TwoPhones
+import io.github.nathanbland.passandplay.phones.WebRtc
 import java.util.UUID
 
 /** Holds one match per game, saved on the device so a long game can be finished another day. */
@@ -26,10 +28,13 @@ class AppViewModel(app: Application, private val saved: SavedStateHandle) : Andr
     val matches: List<Match<*>> = GAMES.map { it.match(store, SystemClock::uptimeMillis) }
 
     private val radio = BluetoothRadio(app)
-    val canUseTwoPhones: Boolean get() = radio.isSupported
+    val canUseBluetooth: Boolean get() = radio.isSupported
+    val canUseInternet: Boolean get() = WebRtc.isSupported
 
     /** The optional games with another phone, saved apart from the ones on this phone. */
-    val twoPhones = TwoPhones(radio, GAMES, PrefsStore("two_phones"), SystemClock::uptimeMillis, ::phoneId, viewModelScope)
+    val twoPhones = TwoPhones(
+        radio, WebRtc(app, PeerJs()), GAMES, PrefsStore("two_phones"), SystemClock::uptimeMillis, ::phoneId, viewModelScope,
+    )
 
     /** A random name for this phone, made the first time it is needed. */
     private fun phoneId(): String {
