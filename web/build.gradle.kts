@@ -41,7 +41,10 @@ abstract class GenerateResources : DefaultTask() {
                 ids("array", arrays.map { it.getAttribute("name") }) +
                 ids("plurals", plurals.map { it.getAttribute("name") }) +
                 ids("drawable", icons.map { it.nameWithoutExtension }) + "}\n\n" +
-                table("STRINGS", "String", strings.map { quote(replacements.get()[it.getAttribute("name")] ?: it.textContent) }) +
+                table("STRINGS", "String", strings.map {
+                    // A browser may be on a tablet or a computer.
+                    quote(replacements.get()[it.getAttribute("name")] ?: it.textContent.replace("phone", "device"))
+                }) +
                 table("ARRAYS", "List<String>", arrays.map { list(it.all("item")) }) +
                 // English only needs these two.
                 table("PLURALS", "Pair<String, String>", plurals.map { plural ->

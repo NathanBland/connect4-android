@@ -5,13 +5,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.layout.wrapContentWidth
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -22,7 +21,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -36,8 +34,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.unit.dp
 import io.github.nathanbland.passandplay.GameGrid
 import io.github.nathanbland.passandplay.R
@@ -80,7 +76,7 @@ fun ConnectScreen(phones: TwoPhones) {
                 OutlinedButton(phones::open) { Text(stringResource(R.string.phones_cancel)) }
             }
             else -> {
-                Text("Each of you uses your own phone. The other player can use this page or the Android app.")
+                Text("Each of you uses your own device. The other player can use this page or the Android app.")
                 phones.problem?.let { ProblemCard(it) }
                 Text(stringResource(R.string.phones_online_hint), color = MaterialTheme.colorScheme.onSurfaceVariant)
                 Button(phones::invite, Modifier.fillMaxWidth()) { Text(stringResource(R.string.phones_invite)) }
@@ -95,19 +91,7 @@ private fun CodeField(text: String, onType: (String) -> Unit, onJoin: (String) -
     val code = Code.parse(text)
     val join = { if (code != null) onJoin(code) }
     Row(horizontalArrangement = Arrangement.spacedBy(12.dp), verticalAlignment = Alignment.CenterVertically) {
-        OutlinedTextField(
-            text,
-            { onType(it.take(12)) },
-            Modifier.weight(1f),
-            label = { Text(stringResource(R.string.phones_code)) },
-            singleLine = true,
-            keyboardOptions = KeyboardOptions(
-                capitalization = KeyboardCapitalization.Characters,
-                autoCorrectEnabled = false,
-                imeAction = ImeAction.Go,
-            ),
-            keyboardActions = KeyboardActions(onGo = { join() }),
-        )
+        CodeInput(text, onType, onEnter = join, Modifier.weight(1f).height(56.dp))
         FilledTonalButton(join, enabled = code != null) { Text(stringResource(R.string.phones_join)) }
     }
 }
