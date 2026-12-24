@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="morris_title">Nine Men’s Morris</string>
+    <string name="morris_summary">Line up three to take a man</string>
+    <string-array name="morris_rules">
+        <item>Win by leaving the other player with only two men, or with no move.</item>
+        <item>White moves first. Each player has nine men.</item>
+        <item>First, take turns putting one man on any empty point, until all eighteen are placed.</item>
+        <item>After that, take turns moving a man along a line to a neighboring empty point. Tap a ringed man, then tap a dot.</item>
+        <item>Three of your men in a row along a line make a mill. Each time you make one, remove one of the other player’s men. Tap a crossed man.</item>
+        <item>Two mills made at once still remove only one man.</item>
+        <item>You can’t remove a man that is in a mill, unless all of the other player’s men are in mills.</item>
+        <item>You can open a mill and close it again later, removing a man each time.</item>
+        <item>A player with only three men left, all placed, may move a man to any empty point.</item>
+        <item>It’s a draw if the same position, with the same player to move, comes up three times.</item>
+        <item>It’s also a draw if, after all men are placed, each player takes 50 turns in a row without a mill being made.</item>
+        <item>Whoever started this game plays Black in the next one.</item>
+    </string-array>
+    <string name="morris_white">White</string>
+    <string name="morris_black">Black</string>
+    <string name="morris_place">Place a man, %1$d in hand</string>
+    <string name="morris_remove">Mill! Remove a %1$s man</string>
+    <string name="morris_fly">%1$s can fly</string>
+    <string name="morris_repetition">Same position three times</string>
+    <string name="morris_fifty">50 moves each with no mill</string>
+    <string name="morris_point">Row %1$d, column %2$d</string>
+    <string name="morris_man">man</string>
+    <string name="morris_empty">Empty</string>
+    <string name="morris_selected">selected</string>
+    <string name="morris_can_move">can move</string>
+    <string name="morris_can_remove">can be removed</string>
+    <string name="morris_can_place">Can place here</string>
+    <string name="morris_destination">Can move here</string>
+    <string name="morris_place_here">Place man</string>
+    <string name="morris_select">Select man</string>
+    <string name="morris_remove_man">Remove man</string>
+    <string name="morris_clear">Clear selection</string>
+    <string name="morris_move">Move here</string>
+</resources>

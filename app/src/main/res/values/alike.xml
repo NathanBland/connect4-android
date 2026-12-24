@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="alike_title">Four Alike</string>
+    <string name="alike_summary">Pick the piece your opponent has to play</string>
+    <string-array name="alike_rules">
+        <item>Be the one who completes a line of four pieces that have something in common.</item>
+        <item>There are sixteen pieces, all different. Each is large or small, light or dark, round or square, and solid or hollow. Both players use the same pieces.</item>
+        <item>Player 1 starts the first game by choosing a piece for Player 2. Tap one of the pieces around the board.</item>
+        <item>On your turn, first tap an empty spot to place the piece you were given. Then choose one of the pieces left for the other player.</item>
+        <item>You win if the piece you place completes a row, column or diagonal of four that are all alike in at least one way, such as all small or all hollow.</item>
+        <item>A winning line counts by itself. There is nothing to call out.</item>
+        <item>If the board fills up with no winning line, it’s a draw.</item>
+        <item>Whoever started this game goes second in the next one.</item>
+    </string-array>
+    <string name="alike_one">Player 1</string>
+    <string name="alike_two">Player 2</string>
+    <string name="alike_choose">Choose for %1$s</string>
+    <string name="alike_place">Place your piece</string>
+    <string name="alike_line">All %1$s</string>
+    <string name="alike_full">Board full, no line</string>
+    <string name="alike_large">large</string>
+    <string name="alike_small">small</string>
+    <string name="alike_light">light</string>
+    <string name="alike_dark">dark</string>
+    <string name="alike_round">round</string>
+    <string name="alike_square">square</string>
+    <string name="alike_solid">solid</string>
+    <string name="alike_hollow">hollow</string>
+    <string name="alike_piece">%1$s, %2$s, %3$s, %4$s</string>
+    <string name="alike_cell">Row %1$d, column %2$d</string>
+    <string name="alike_empty">Empty</string>
+    <string name="alike_put">Place the %1$s piece</string>
+    <string name="alike_give">Give to %1$s</string>
+    <string name="alike_used">On the board</string>
+    <string name="alike_in_hand">To be placed</string>
+    <string name="alike_waiting">Not used yet</string>
+</resources>
