@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="walls_title">Wall Race</string>
+    <string name="walls_summary">Race across while walling each other in</string>
+    <string-array name="walls_rules">
+        <item>Be first to get your pawn to the far side of the board. Its squares are tinted with your color.</item>
+        <item>On your turn, either move your pawn or place one of your ten walls.</item>
+        <item>To move, tap a marked square: one step up, down, left or right, not through a wall.</item>
+        <item>If the other pawn is next to you, you can jump straight over it. If a wall or the edge is behind it, step to either side of it instead.</item>
+        <item>To place a wall, tap Place a wall, then tap or slide on the board. Tap the same spot again or use Turn to rotate it, then tap Place.</item>
+        <item>A wall is two squares long. Walls can’t overlap or cross, and both players must always have a way to their goal.</item>
+        <item>The third time the pawns stand the same way with the same player to move, and no wall placed in between, it’s a draw.</item>
+        <item>Whoever started this game goes second in the next one.</item>
+    </string-array>
+    <string name="walls_red">Red</string>
+    <string name="walls_blue">Blue</string>
+    <string name="walls_repeated">Seen twice: once more is a draw</string>
+    <plurals name="walls_add">
+        <item quantity="one">Place a wall (%1$d left)</item>
+        <item quantity="other">Place a wall (%1$d left)</item>
+    </plurals>
+    <string name="walls_none">No walls left</string>
+    <string name="walls_cancel">Cancel</string>
+    <string name="walls_turn">Turn</string>
+    <string name="walls_turn_description">Turn the wall. Now %1$s.</string>
+    <string name="walls_across">across</string>
+    <string name="walls_down">up and down</string>
+    <string name="walls_place">Place</string>
+    <string name="walls_pick">Tap the board</string>
+    <string name="walls_overlaps">Overlaps a wall</string>
+    <string name="walls_crosses">Crosses a wall</string>
+    <string name="walls_cuts_off">Traps %1$s</string>
+    <string name="walls_square">Square, row %1$d, column %2$d</string>
+    <string name="walls_empty">Empty</string>
+    <string name="walls_pawn">%1$s pawn</string>
+    <string name="walls_goal">%1$s’s goal</string>
+    <string name="walls_wall_above">wall above</string>
+    <string name="walls_wall_below">wall below</string>
+    <string name="walls_wall_left">wall on the left</string>
+    <string name="walls_wall_right">wall on the right</string>
+    <string name="walls_move">Move here</string>
+    <string name="walls_spot">Wall spot below row %1$d, right of column %2$d</string>
+    <string name="walls_fits">A wall fits here</string>
+    <string name="walls_chosen">Chosen</string>
+    <string name="walls_choose">Choose this spot</string>
+    <string name="walls_placed_across">Wall below row %1$d, columns %2$d, %3$d</string>
+    <string name="walls_placed_down">Wall right of column %1$d, rows %2$d, %3$d</string>
+    <plurals name="walls_supply">
+        <item quantity="one">%1$s has %2$d wall left</item>
+        <item quantity="other">%1$s has %2$d walls left</item>
+    </plurals>
+</resources>

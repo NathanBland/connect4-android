@@ -11,6 +11,7 @@ import io.github.nathanbland.passandplay.mancala.Mancala
 import io.github.nathanbland.passandplay.morris.Morris
 import io.github.nathanbland.passandplay.reversi.Reversi
 import io.github.nathanbland.passandplay.ultimate.Ultimate
+import io.github.nathanbland.passandplay.walls.WallRace
 
 /** Every game, in home-screen order. */
 val GAMES: List<GameInfo<*>> = listOf(
@@ -25,4 +26,5 @@ val GAMES: List<GameInfo<*>> = listOf(
     Mancala,
     Morris,
     Hex,
+    WallRace,
 )
