@@ -1,5 +1,6 @@
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import org.w3c.dom.Element
+import java.security.MessageDigest
 import javax.xml.parsers.DocumentBuilderFactory
 
 plugins {
@@ -94,8 +95,16 @@ kotlin {
 }
 
 tasks.named("wasmJsBrowserDistribution") {
-    val script = layout.buildDirectory.file("dist/wasmJs/productionExecutable/passandplay.js")
+    val page = layout.buildDirectory.dir("dist/wasmJs/productionExecutable")
     val folder = rootDir.parentFile.toURI().path
-    // Webpack writes the full path of a module into the script too.
-    doLast { script.get().asFile.run { writeText(readText().replace("file://$folder", "file:///")) } }
+    doLast {
+        val script = page.get().file("passandplay.js").asFile
+        // Webpack writes the full path of a module into the script too.
+        val text = script.readText().replace("file://$folder", "file:///").replace(Regex("\n//# sourceMappingURL.*"), "")
+        // A new name for each version, because the website's cache may hold on to an old one for hours.
+        val hash = MessageDigest.getInstance("SHA-256").digest(text.toByteArray()).joinToString("") { "%02x".format(it) }.take(20)
+        script.resolveSibling("passandplay.$hash.js").writeText(text)
+        script.delete()
+        page.get().file("index.html").asFile.run { writeText(readText().replace("passandplay.js", "passandplay.$hash.js")) }
+    }
 }

@@ -84,4 +84,32 @@ class LayoutTest {
     @Test fun tablet() = check(800, 1280, minBoard = 640)
     @Test fun tabletLandscape() = check(1280, 800, minBoard = 640)
     @Test fun rightToLeft() = check(411, 891, minBoard = 360, direction = LayoutDirection.Rtl)
+
+    /** Tall enough to show the whole list at once. */
+    private fun checkHome(width: Int, columns: Int, fontScale: Float = 1f) {
+        val store = object : MatchStore {
+            override fun get(id: String): String? = null
+            override fun set(id: String, value: String) = Unit
+        }
+        rule.setContent {
+            DeviceConfigurationOverride(
+                DeviceConfigurationOverride.ForcedSize(DpSize(width.dp, 3000.dp)) then
+                    DeviceConfigurationOverride.FontScale(fontScale) then
+                    DeviceConfigurationOverride.WindowInsets(WindowInsetsCompat.CONSUMED),
+            ) { AppTheme { HomeScreen(GAMES.map { game -> game.match(store) { 0 } }, onOpen = {}) } }
+        }
+        val rows = GAMES.map { rule.onNodeWithTag("game-${it.id}").getBoundsInRoot() }.chunked(columns)
+        for (row in rows) {
+            for (card in row) {
+                assertEquals(row[0].top.value, card.top.value, 1f)
+                assertEquals(row[0].bottom.value, card.bottom.value, 1f)
+                assertEquals(rows[0][0].width.value, card.width.value, 1f)
+            }
+        }
+    }
+
+    @Test fun homeOnPhone() = checkHome(390, columns = 2)
+    @Test fun homeOnPhoneHugeFont() = checkHome(390, columns = 2, fontScale = 2f)
+    @Test fun homeOnTinyPhone() = checkHome(320, columns = 1)
+    @Test fun homeOnTablet() = checkHome(800, columns = 4)
 }
