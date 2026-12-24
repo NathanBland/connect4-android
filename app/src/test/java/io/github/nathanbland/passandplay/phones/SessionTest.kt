@@ -250,7 +250,7 @@ class SessionTest {
 
     /** Every legal move, found by trying: slow, but it needs no knowledge of the game. */
     private fun Match<*>.someMove(random: Random): Int? {
-        val limit = when (info.id) { "chess" -> 5 * 4096; "checkers" -> 4096; "gomoku" -> 225; else -> 128 }
+        val limit = when (info.id) { "chess" -> 5 * 4096; "checkers" -> 4096; "gomoku" -> 225; "morris" -> 625; else -> 128 }
         val from = random.nextInt(limit)
         return (0 until limit).asSequence().map { (it + from) % limit }.firstOrNull { state.play(it) != null }
     }
