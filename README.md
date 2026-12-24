@@ -22,6 +22,7 @@ Kotlin, Jetpack Compose and Material 3. Android 7.0 or newer. No ads or accounts
 | Nine Men's Morris | Line up three to take a man, until the other player has two or can't move | [Wikipedia](https://en.wikipedia.org/wiki/Nine_men%27s_morris) |
 | Hex | Join your two sides of a 9 by 9 board, with the swap rule | [Wikipedia](https://en.wikipedia.org/wiki/Hex_(board_game)) |
 | Wall Race | Get your pawn across first, while walls slow the other player | [Gigamic](https://en.gigamic.com/game/quoridor) (two players) |
+| Four Alike | Line up four pieces with a trait in common, using pieces your opponent picks for you | [Gigamic, 2016](https://export.gigamic.com/wp-content/uploads/2021/01/INS-RULE_QUARTO-CLASSIC_11-2016.pdf) |
 
 Every game has a **How to play** button with its rules. Whoever started a game goes second in the next one. Matches and win counts are saved on the phone, so you can leave a game and come back to it.
 
@@ -36,6 +37,7 @@ Where the published rules are silent or need a referee, the app decides:
 - Nine Men's Morris: two mills made at once remove only one man, flying is allowed, and the third time a position comes up, or 50 moves each with no mill after all men are placed, is a draw.
 - Hex: the board is 9 by 9 rather than the usual 11 by 11, to keep cells big enough to tap on a phone. Swapping takes over the opening stone and its color.
 - Wall Race: the third time the pawns stand the same way with the same player to move, and no wall placed in between, is a draw. The side step past a pawn also applies when the board's edge is behind it, not only a wall.
+- Four Alike: a completed line wins by itself, with nothing to call out, and the 2 by 2 squares variation isn't used. Height is shown as size.
 - All games: a game you abandon doesn't count, and taps are ignored for a moment after each move so a double tap can't play your opponent's turn.
 
 ## Two phones (optional)

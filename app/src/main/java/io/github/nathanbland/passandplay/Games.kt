@@ -1,5 +1,6 @@
 package io.github.nathanbland.passandplay
 
+import io.github.nathanbland.passandplay.alike.Alike
 import io.github.nathanbland.passandplay.checkers.Checkers
 import io.github.nathanbland.passandplay.chess.Chess
 import io.github.nathanbland.passandplay.dots.DotsAndBoxes
@@ -27,4 +28,5 @@ val GAMES: List<GameInfo<*>> = listOf(
     Morris,
     Hex,
     WallRace,
+    Alike,
 )
