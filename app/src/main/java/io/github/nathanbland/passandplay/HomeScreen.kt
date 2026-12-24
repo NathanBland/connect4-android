@@ -2,20 +2,23 @@ package io.github.nathanbland.passandplay
 
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.add
 import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.GridItemSpan
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
@@ -26,6 +29,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -70,24 +74,34 @@ fun GameGrid(
     enabled: Boolean = true,
     footer: (@Composable () -> Unit)? = null,
 ) {
-    LazyVerticalGrid(
-        columns = GridCells.Adaptive(minSize = 150.dp),
-        contentPadding = WindowInsets.safeDrawing.add(WindowInsets(16.dp, 16.dp, 16.dp, 16.dp)).asPaddingValues(),
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
-        verticalArrangement = Arrangement.spacedBy(12.dp),
-        modifier = modifier.fillMaxSize(),
-    ) {
-        item(span = { GridItemSpan(maxLineSpan) }) { header() }
-        items(matches, key = { it.info.id }) { match ->
-            GameCard(match, if (match.inProgress) progress(match) else null, enabled) { onOpen(match) }
+    val padding = WindowInsets.safeDrawing.add(WindowInsets(16.dp, 16.dp, 16.dp, 16.dp)).asPaddingValues()
+    val direction = LocalLayoutDirection.current
+    BoxWithConstraints(Modifier.fillMaxSize()) {
+        val width = maxWidth - padding.calculateLeftPadding(direction) - padding.calculateRightPadding(direction)
+        val columns = ((width + GAP) / (MIN_CARD_WIDTH + GAP)).toInt().coerceAtLeast(1)
+        LazyColumn(modifier.fillMaxSize(), contentPadding = padding, verticalArrangement = Arrangement.spacedBy(GAP)) {
+            item { header() }
+            items(matches.chunked(columns), key = { it.first().info.id }) { row ->
+                // Every card is as tall as the tallest in its row, which a lazy grid can't do.
+                Row(Modifier.height(IntrinsicSize.Min), horizontalArrangement = Arrangement.spacedBy(GAP)) {
+                    for (match in row) {
+                        val under = if (match.inProgress) progress(match) else null
+                        GameCard(match, under, enabled, Modifier.weight(1f).fillMaxHeight()) { onOpen(match) }
+                    }
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+                }
+            }
+            if (footer != null) item { footer() }
         }
-        if (footer != null) item(span = { GridItemSpan(maxLineSpan) }) { footer() }
     }
 }
 
+private val GAP = 12.dp
+private val MIN_CARD_WIDTH = 150.dp
+
 @Composable
-private fun GameCard(match: Match<*>, progress: String?, enabled: Boolean, onClick: () -> Unit) {
-    Card(onClick, Modifier.fillMaxWidth().testTag("game-${match.info.id}"), enabled) {
+private fun GameCard(match: Match<*>, progress: String?, enabled: Boolean, modifier: Modifier, onClick: () -> Unit) {
+    Card(onClick, modifier.testTag("game-${match.info.id}"), enabled) {
         Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Canvas(Modifier.padding(bottom = 8.dp).size(72.dp).clip(RoundedCornerShape(16.dp))) {
                 match.info.icon(this)
