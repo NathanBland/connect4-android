@@ -42,7 +42,7 @@ Where the published rules are silent or need a referee, the app decides:
 
 ## Two phones (optional)
 
-**Play on two phones** is below the games. Pick a game on either phone and it opens on both. Each player can only move on their own turn, and Chess, Checkers and Mancala turn the board to face each player.
+**Play on two phones** is below the games. Pick a game on either phone and it opens on both. Each player can only move on their own turn, and Chess, Checkers, Mancala and Wall Race turn the board to face each player.
 
 Undoing a move or abandoning a game asks the other player first. If the connection drops, the phones reconnect by themselves. These games are saved separately from the ones on a shared phone, and come back the next time the same two phones connect, whichever way they do it. Both phones need compatible versions of the app.
 
