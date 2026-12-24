@@ -6,6 +6,7 @@ import io.github.nathanbland.passandplay.dots.DotsAndBoxes
 import io.github.nathanbland.passandplay.fourinarow.FourInARow
 import io.github.nathanbland.passandplay.fourinarow.PopOut
 import io.github.nathanbland.passandplay.gomoku.Gomoku
+import io.github.nathanbland.passandplay.hex.Hex
 import io.github.nathanbland.passandplay.mancala.Mancala
 import io.github.nathanbland.passandplay.reversi.Reversi
 import io.github.nathanbland.passandplay.ultimate.Ultimate
@@ -21,4 +22,5 @@ val GAMES: List<GameInfo<*>> = listOf(
     DotsAndBoxes,
     Ultimate,
     Mancala,
+    Hex,
 )

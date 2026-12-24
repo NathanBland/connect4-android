@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="hex_title">Hex</string>
+    <string name="hex_summary">Join your two sides with a chain</string>
+    <string-array name="hex_rules">
+        <item>Be the first to join your two sides of the board with an unbroken chain of your stones. Red joins the top to the bottom, the two solid red sides. Blue joins left to right, the two striped blue sides.</item>
+        <item>Red moves first. Take turns placing one stone on any empty hexagon.</item>
+        <item>Going first is a big advantage, so on the second turn only, the other player may tap Swap instead. They take over the opening stone and play Red, and the first player carries on as Blue.</item>
+        <item>A chain can turn any way through hexagons that share an edge. The corner hexagons count for both sides they touch.</item>
+        <item>Stones never move and are never taken off the board.</item>
+        <item>There are no draws: someone always completes a chain.</item>
+        <item>Whoever started this game goes second in the next one.</item>
+    </string-array>
+    <string name="hex_red">Red</string>
+    <string name="hex_blue">Blue</string>
+    <string name="hex_cell">Row %1$d, column %2$d</string>
+    <string name="hex_empty">Empty</string>
+    <string name="hex_red_stone">Red stone</string>
+    <string name="hex_blue_stone">Blue stone</string>
+    <string name="hex_red_last">Red stone, last move</string>
+    <string name="hex_blue_last">Blue stone, last move</string>
+    <string name="hex_place">Place stone</string>
+    <string name="hex_swap">Swap</string>
+    <string name="hex_swap_action">Take over the opening stone</string>
+    <string name="hex_can_swap">Place a stone, or swap sides</string>
+    <string name="hex_swapped">Sides swapped</string>
+</resources>
